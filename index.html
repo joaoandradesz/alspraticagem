@@ -213,7 +213,7 @@ button:focus-visible, .chip:focus-visible, input:focus-visible, .col:focus-visib
 
 <main>
   <div class="grid">
-        <section class="recon" aria-label="Observação"><div class="rh"><div><b class="t">Observação · Santander → Itaú</b><div class="v">R$ 1.054.524,29</div><div class="d">Saldo Santander em 29/12, <b>todo disponível para ir ao Itaú</b>. Em 15/12 foram R$ 1.164.840,27 para o Itaú. Depois entraram o resgate de CDB de R$ 1.187.077,70 (18/12, origem a confirmar) e 2 TEDs North Star de R$ 83.543,55 (docs 594 e 620, já baixados no WebPilot). Em 28/12 entraram Petrobras NF 349 (R$ 828.417,21) e Aliança NF 183 (R$ 3.094,25). <b>Saíram R$ 1.131.140,09 a identificar:</b> PIX ao Schmidt R$ 650.000,00 e 4 DARFs R$ 481.140,09 (21 e 22/12).</div></div></div></section>
+        <section class="recon" aria-label="Observação"><div class="rh"><div><b class="t">Observação · Santander → Itaú</b><div class="v">R$ 998.598,56</div><div class="d"><b>Dinheiro dos três, a transferir ao Itaú:</b> North Star 2 × 83.543,55 (docs 594 e 620), Petrobras NF 349 828.417,21 e Aliança NF 183 3.094,25. <b>Fica no Santander R$ 55.925,73, do Schmidt:</b> resgate do CDB dele 1.187.077,70 menos PIX a ele 650.000,00, 4 DARFs 481.140,09 (confirmar se são dele) e tarifas 11,88. Saldo total em 29/12: R$ 1.054.524,29.</div></div></div></section>
     <section class="kpis" id="kpis" aria-label="Indicadores"></section>
 
     <!-- FLUXO -->
@@ -278,7 +278,7 @@ button:focus-visible, .chip:focus-visible, input:focus-visible, .col:focus-visib
     <section class="panel s6">
       <div class="ph"><h3>Santander → Itaú · a transferir</h3><span class="hint">créditos no Santander a partir de 30/11 · as transferências de 20/10 (R$ 836.142,22), 28/10 (R$ 679.347,92), 01/12 (R$ 1.526.923,69) e 15/12 (R$ 1.164.840,27) já estão no fluxo do Itaú · os 2 créditos North Star de 30/11 entraram na transferência de 01/12</span></div>
       <div class="route">
-        <div class="acct"><div class="e">Santander · 4478 · 13009691-8</div><div class="v">R$ 1.054.524,29</div><div class="s">saldo 29/12 · todo em ContaMax (resgate automático) · resgate CDB 1.187.077,70 em 18/12</div></div>
+        <div class="acct"><div class="e">Santander · 4478 · 13009691-8</div><div class="v">R$ 1.054.524,29</div><div class="s">saldo 29/12 · dos três 998.598,56 + do Schmidt 55.925,73 · resgate CDB 1.187.077,70 em 18/12</div></div>
         <div class="arrow" id="arrow"></div>
         <div class="acct"><div class="e">Itaú · 7227 · 96307-6</div><div class="v">R$ 1.859.722,40</div><div class="s">saldo 29/12 pelos lançamentos · extrato mostra 1.859.794,32 (saldo intradiário)</div></div>
       </div>
@@ -337,7 +337,7 @@ button:focus-visible, .chip:focus-visible, input:focus-visible, .col:focus-visib
       '<div class="kpi"><div class="e">A receber<span>' + (bySt(T, 'A Vencer').length + bySt(T, 'Em Aberto').length) + ' tít.</span></div><div class="v">' + fmt(AV + VC) + '</div>' +
         '<div class="meter"><i class="c-due" style="width:' + (AV / (AV + VC) * 100).toFixed(1) + '%"></i><i class="c-late" style="width:' + (VC / (AV + VC) * 100).toFixed(1) + '%"></i></div>' +
         '<div class="legend"><span><i class="c-due"></i>A vencer ' + fk(AV) + '</span><span><i class="c-late"></i>Vencido ' + fk(VC) + '</span></div></div>',
-      '<div class="kpi alert"><div class="e">A transferir<span>SAN → ITAÚ</span></div><div class="v">' + fmt(D.sant) + '</div><div class="s">Saldo total do Santander em ' + HJ + ' · disponível para o Itaú</div></div>'
+      '<div class="kpi alert"><div class="e">A transferir<span>SAN → ITAÚ</span></div><div class="v">' + fmt(TR) + '</div><div class="s">Só o dinheiro dos três · ficam ' + fmt(D.sant - TR) + ' do Schmidt</div></div>'
     ].join('');
   }
 
